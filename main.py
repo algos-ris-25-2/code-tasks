@@ -11,8 +11,32 @@ def stars_and_bars(n: int, k: int) -> list[str]:
     :raises Exception: если n или k не являются такими числами
     :return: список строк
     """
-    pass
+    validation(n, k)
+    if n == 1:
+         return ["*" * k]
+    result = []
+    for stars_counter in range(k + 1):
+         for remaining in stars_and_bars(n - 1, k - stars_counter):
+              result.append("*" * stars_counter + "|" + remaining)
+    return result
 
+def validation(n, k) -> None:
+    """Проверяет, что параметр n является целым числом не меньше 1,
+    а параметр k - целым неотрицательным числом
+
+    :param n: входные данные
+    :param k: входные данные
+    :raises Exception: если n не является целым числом или меньше 1 или 
+    k не является целым или отрицательно
+    """
+    if not isinstance(n, int) or isinstance(n, bool):
+        raise Exception("n должно являться целым числом")
+    if not isinstance(k, int) or isinstance(k, bool):
+            raise Exception("k должно являться целым числом")
+    if n < 1:
+        raise Exception("Значение n должно быть не менее 1")
+    if k < 0:
+         raise Exception("Значение n должно быть неотрицательным")
 
 def main():
     n = 3
