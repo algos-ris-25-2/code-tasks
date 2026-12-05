@@ -31,7 +31,7 @@ def _stars_and_bars(n: int, k: int) -> list[str]:
         return ["*" * k]
     result = []
     for stars_counter in range(k + 1):
-        for remaining in stars_and_bars(n - 1, k - stars_counter):
+        for remaining in _stars_and_bars(n - 1, k - stars_counter):
             result.append("*" * stars_counter + "|" + remaining)
     return result
 
