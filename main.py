@@ -1,10 +1,11 @@
 import random
 
 def validate_johnson_algorithm(tasks_count, min_value, max_value, afk) -> None:
-    """Проверяет корректность входных параметров для генератора конвейерной задачи:
-    tasks_count является целым числом не меньше 1, min_value и max_value — целыми числами не меньше 1
-    (где min_value <= max_value), а afk — целым числом в диапазоне от 0 до tasks_count - 1, причём при
-    равенстве границ длительности afk должно быть равно 0
+    """ Проверяет корректность входных параметров для генератора конвейерной задачи:
+    tasks_count является целым числом не меньше 1, min_value и max_value —
+    целыми числами не меньше 1 (где min_value <= max_value), а afk — целым
+    числом в диапазоне от 0 до tasks_count - 1, причём при равенстве границ
+    длительности afk должно быть равно 0
 
     :param tasks_count: входные данные (количество заданий)
     :param min_value: входные данные (нижняя граница длительности этапов)
@@ -13,8 +14,17 @@ def validate_johnson_algorithm(tasks_count, min_value, max_value, afk) -> None:
     :raises Exception: если параметры не являются целыми числами, выходят за
     допустимые границы или заданное число простоев недостижимо
     """
-    if not isinstance(tasks_count, int) and not isinstance(afk, int) and not (min_value, int) and not (max_value, int):
-        raise Exception("Число должно быть целым!")
+    if (
+            isinstance(tasks_count, bool)
+            or isinstance(afk, bool)
+            or isinstance(min_value, bool)
+            or isinstance(max_value, bool)
+            or not isinstance(tasks_count, int)
+            or not isinstance(afk, int)
+            or not isinstance(min_value, int)
+            or not isinstance(max_value, int)
+    ):
+        raise Exception("Число должно быть целым")
     if tasks_count < 1:
         raise Exception("n должно быть >= 1")
     if max_value < min_value or min_value < 1:
